@@ -1,0 +1,35 @@
+
+/* ============================================================
+   SITE ESPORTE VARGINHA
+   FUNDO SÓLIDO
+   ============================================================ */
+
+.public-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  /*Cor Plano de fundo*/
+  background-color: #89a09a;
+
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Garante que o conteúdo fique acima do fundo */
+
+.public-background ~ * {
+  position: relative;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .public-background {
+    /*Cor Plano de fundo*/
+    background-color: #89a09a;
+  }
+}

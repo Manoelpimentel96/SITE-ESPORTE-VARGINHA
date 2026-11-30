@@ -1,4 +1,3 @@
-// Tipos da página pública: Visão geral.
 
 import type { PublicMatch } from '../matches/matches.types.js'
 import type { PublicStanding } from '../standings/standings.types.js'
@@ -10,5 +9,6 @@ export type PublicOverview = {
   upcomingCount: number
   latestResults: PublicMatch[]
   upcomingMatches: PublicMatch[]
+  finalMatch: PublicMatch | null
   standings: PublicStanding[]
 }

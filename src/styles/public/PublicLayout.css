@@ -995,3 +995,16 @@
   color: var(--public-navy);
   font-weight: 700;
 }
+
+
+.public-site {
+  position: relative;
+  isolation: isolate;
+}
+
+.public-header,
+.public-main,
+.public-footer {
+  position: relative;
+  z-index: 1;
+}

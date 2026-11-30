@@ -1,18 +1,21 @@
-
 import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 
-import { publicService } from '../../../../services/public/publicService'
 import type { PublicOverview } from '../../../../backend/modules/public/public.types'
+import { publicService } from '../../../../services/public/publicService'
 
-import { usePublicContext } from '../shared/usePublicContext'
-import { usePublicResource } from '../shared/usePublicResource'
 import {
   PageHeading,
   PublicEmpty,
   PublicError,
   PublicLoading,
 } from '../shared/PublicStates'
+import { usePublicContext } from '../shared/usePublicContext'
+import { usePublicResource } from '../shared/usePublicResource'
+
+import OverviewCarousel from './components/OverviewCarousel'
+
+import '../../../../styles/public/Overview/Overview.css'
 
 export default function OverviewPage() {
   const { seasonId } = usePublicContext()
@@ -22,14 +25,8 @@ export default function OverviewPage() {
     [seasonId],
   )
 
-  const {
-    data,
-    loading,
-    error,
-  } = usePublicResource<PublicOverview>(
-    seasonId,
-    loadOverview,
-  )
+  const { data, loading, error } =
+    usePublicResource<PublicOverview>(seasonId, loadOverview)
 
   if (loading) return <PublicLoading />
   if (error) return <PublicError message={error} />
@@ -39,58 +36,43 @@ export default function OverviewPage() {
   }
 
   return (
-    <>
-      <section className="public-hero">
-        <span>ESPORTE · COMUNIDADE · TRADIÇÃO</span>
-
-        <h1>Campeonato Vila de Varginha</h1>
-
-        <p>
-          Acompanhe os números e os últimos acontecimentos da competição.
-        </p>
-
-        <Link
-          to="/portal/partidas"
-          className="public-primary-link"
-        >
-          Ver calendário de jogos
-        </Link>
-      </section>
+    <main className="overview-page">
+      <OverviewCarousel />
 
       <PageHeading
         title="Visão geral"
         description="Acompanhe os números e os últimos acontecimentos do campeonato."
       />
 
-      <section className="public-stat-grid">
-        <article className="public-stat-card">
+      <section className="overview-stat-grid">
+        <article className="overview-stat-card">
           <span>Equipes inscritas</span>
           <strong>{data.teamsCount}</strong>
           <small>Clubes participantes</small>
         </article>
 
-        <article className="public-stat-card">
+        <article className="overview-stat-card">
           <span>Partidas cadastradas</span>
           <strong>{data.matchesCount}</strong>
           <small>Calendário da competição</small>
         </article>
 
-        <article className="public-stat-card">
+        <article className="overview-stat-card">
           <span>Jogos finalizados</span>
           <strong>{data.finishedCount}</strong>
           <small>Resultados registrados</small>
         </article>
 
-        <article className="public-stat-card">
+        <article className="overview-stat-card">
           <span>A realizar</span>
           <strong>{data.upcomingCount}</strong>
           <small>Próximos confrontos</small>
         </article>
       </section>
 
-      <div className="public-content-grid">
-        <section className="public-panel">
-          <div className="public-panel-heading">
+      <div className="overview-content-grid">
+        <section className="overview-panel">
+          <div className="overview-panel-heading">
             <div>
               <h2>Últimos resultados</h2>
               <p>Confira os jogos já disputados</p>
@@ -101,10 +83,7 @@ export default function OverviewPage() {
 
           {data.latestResults.length > 0 ? (
             data.latestResults.map((match) => (
-              <div
-                className="public-result-row"
-                key={match.id}
-              >
+              <div className="overview-result-row" key={match.id}>
                 <span>{match.homeTeam}</span>
 
                 <strong>
@@ -119,8 +98,8 @@ export default function OverviewPage() {
           )}
         </section>
 
-        <section className="public-panel">
-          <div className="public-panel-heading">
+        <section className="overview-panel">
+          <div className="overview-panel-heading">
             <div>
               <h2>Próximas partidas</h2>
               <p>Prepare-se para os próximos jogos</p>
@@ -131,15 +110,10 @@ export default function OverviewPage() {
 
           {data.upcomingMatches.length > 0 ? (
             data.upcomingMatches.map((match) => (
-              <div
-                className="public-upcoming-row"
-                key={match.id}
-              >
+              <div className="overview-upcoming-row" key={match.id}>
                 <time>
                   {match.scheduledAt
-                    ? new Date(
-                        match.scheduledAt,
-                      ).toLocaleDateString('pt-BR')
+                    ? new Date(match.scheduledAt).toLocaleDateString('pt-BR')
                     : 'Data a definir'}
                 </time>
 
@@ -150,12 +124,13 @@ export default function OverviewPage() {
 
                   <small>
                     {match.scheduledAt
-                      ? new Date(
-                          match.scheduledAt,
-                        ).toLocaleTimeString('pt-BR', {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })
+                      ? new Date(match.scheduledAt).toLocaleTimeString(
+                          'pt-BR',
+                          {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          },
+                        )
                       : 'Horário a definir'}
                     {' · '}
                     {match.round ?? match.phase ?? 'Competição'}
@@ -169,8 +144,8 @@ export default function OverviewPage() {
         </section>
       </div>
 
-      <section className="public-panel">
-        <div className="public-panel-heading">
+      <section className="overview-panel">
+        <div className="overview-panel-heading">
           <div>
             <h2>Classificação do campeonato</h2>
             <p>Desempenho geral das equipes</p>
@@ -183,7 +158,7 @@ export default function OverviewPage() {
 
         <StandingsPreview rows={data.standings} />
       </section>
-    </>
+    </main>
   )
 }
 
@@ -199,11 +174,11 @@ function StandingsPreview({
   }
 
   return (
-    <div className="public-table-wrap">
-      <table className="public-table">
+    <div className="overview-table-wrap">
+      <table className="overview-table">
         <thead>
           <tr>
-            <th>#</th>
+            <th>⚽</th>
             <th>Equipe</th>
             <th>PTS</th>
             <th>PJ</th>

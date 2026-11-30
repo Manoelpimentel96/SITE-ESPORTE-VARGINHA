@@ -1,0 +1,165 @@
+/* ============================================================
+   Carrossel infinito de partidas
+   É a única parte da página com rolagem horizontal.
+   ============================================================ */
+
+.standings-match-carousel {
+  overflow: hidden;
+}
+
+/* ---------- Contador de partidas (destaque do título) ---------- */
+
+.standings-match-carousel__count {
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  background: var(--public-green-light);
+  color: var(--public-green);
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Área visível ---------- */
+
+.standings-match-carousel__viewport {
+  position: relative;
+
+  /* Sem animação (poucas partidas): rola com o dedo, o mouse ou o teclado. */
+  overflow-x: auto;
+  padding-bottom: 8px;
+
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--public-border) transparent;
+  scrollbar-width: thin;
+}
+
+.standings-match-carousel__viewport:focus-visible {
+  outline: 2px solid var(--public-green);
+  outline-offset: 4px;
+  border-radius: var(--radius-md, 10px);
+}
+
+/* Com animação: sem barra de rolagem e com as pontas esmaecidas. */
+.standings-match-carousel__viewport--animated {
+  overflow: hidden;
+  padding-bottom: 0;
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 36px,
+    #000 calc(100% - 36px),
+    transparent 100%
+  );
+}
+
+/* ---------- Faixa ---------- */
+
+.standings-match-carousel__track {
+  display: flex;
+
+  width: max-content;
+  min-width: 100%;
+}
+
+/*
+ * A faixa tem duas metades idênticas e anda exatamente metade da sua largura.
+ * No fim, volta ao início sem salto visível.
+ * A duração cresce com o número de cartões (6 s por cartão) para a
+ * velocidade ficar constante, não importa quantas partidas existam.
+ */
+.standings-match-carousel__track--animated {
+  animation: standings-carousel-scroll
+    calc(var(--carousel-cards, 10) * 6s) linear infinite;
+}
+
+@keyframes standings-carousel-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pausa quando o usuário passa o mouse, foca com o teclado ou toca. */
+.standings-match-carousel__viewport:hover .standings-match-carousel__track--animated,
+.standings-match-carousel__viewport:focus-within .standings-match-carousel__track--animated,
+.standings-match-carousel__viewport:active .standings-match-carousel__track--animated {
+  animation-play-state: paused;
+}
+
+/* ---------- Grupo de cartões ---------- */
+
+.standings-match-carousel__group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 16px;
+
+  margin: 0;
+
+  /* O espaço à direita mantém a distância entre o fim de uma metade e o início da outra. */
+  padding: 4px 16px 4px 0;
+
+  list-style: none;
+}
+
+.standings-match-carousel__item {
+  display: flex; /* o cartão ocupa toda a altura da linha */
+  flex: 0 0 auto;
+
+  width: 300px;
+
+  scroll-snap-align: start;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 560px) {
+  .standings-match-carousel__group {
+    gap: 12px;
+
+    padding-right: 12px;
+  }
+
+  .standings-match-carousel__item {
+    width: min(264px, 78vw);
+  }
+
+  .standings-match-carousel__viewport--animated {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 20px,
+      #000 calc(100% - 20px),
+      transparent 100%
+    );
+  }
+}
+
+/* ---------- Movimento reduzido: sem animação, rola à mão ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .standings-match-carousel__track--animated {
+    animation: none;
+  }
+
+  .standings-match-carousel__viewport--animated {
+    overflow-x: auto;
+    padding-bottom: 8px;
+
+    mask-image: none;
+  }
+
+  /* Só a primeira volta fica; as cópias servem apenas ao laço animado. */
+  .standings-match-carousel__group--clone,
+  .standings-match-carousel__item--clone {
+    display: none;
+  }
+}
