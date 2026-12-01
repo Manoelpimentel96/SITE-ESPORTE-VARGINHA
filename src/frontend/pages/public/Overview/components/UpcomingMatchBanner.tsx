@@ -1,11 +1,37 @@
+/**
+ * Banner do próximo jogo.
+ *
+ * Responsabilidades:
+ * - Mostrar o confronto, a data, o horário e a rodada do próximo jogo.
+ * - Mostrar um aviso quando não houver partida futura com data definida.
+ *
+ * Não está no carrossel atual; pode ser usado como um terceiro slide.
+ * "position" (ex.: 03 / 03) é informado pelo carrossel.
+ */
 
-import type { PublicMatch } from '../../../../../backend/modules/public/matches/matches.types.js'
+import { Link } from 'react-router-dom'
 
-type Props = {
+import type {
+  PublicMatch,
+} from '../../../../../backend/modules/public/public.types'
+
+import {
+  formatMatchDate,
+  formatMatchTime,
+  getMatchStage,
+} from './overview.utils'
+
+import '../../../../../styles/public/Overview/OverviewBanners.css'
+
+interface UpcomingMatchBannerProps {
   match: PublicMatch | null
+  position?: string
 }
 
-export default function UpcomingMatchBanner({ match }: Props) {
+export default function UpcomingMatchBanner({
+  match,
+  position,
+}: UpcomingMatchBannerProps) {
   return (
     <section className="overview-banner overview-banner-upcoming">
       <div className="overview-banner-content">
@@ -24,25 +50,11 @@ export default function UpcomingMatchBanner({ match }: Props) {
             </div>
 
             <div className="overview-match-info">
-              <span>
-                {match.scheduledAt
-                  ? new Date(match.scheduledAt).toLocaleDateString('pt-BR')
-                  : 'Data a definir'}
-              </span>
+              <span>{formatMatchDate(match.scheduledAt)}</span>
 
-              <span>
-                {match.scheduledAt
-                  ? new Date(match.scheduledAt).toLocaleTimeString(
-                      'pt-BR',
-                      {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      },
-                    )
-                  : 'Horário a definir'}
-              </span>
+              <span>{formatMatchTime(match.scheduledAt)}</span>
 
-              <span>{match.round ?? match.phase ?? 'Competição'}</span>
+              <span>{getMatchStage(match)}</span>
             </div>
           </>
         ) : (
@@ -52,13 +64,22 @@ export default function UpcomingMatchBanner({ match }: Props) {
           </p>
         )}
 
-        <a
-          href="/portal/partidas"
+        <Link
+          to="/portal/partidas"
           className="overview-banner-link"
         >
           Consultar calendário
-        </a>
+        </Link>
       </div>
+
+      {position && (
+        <span
+          className="overview-banner-index"
+          aria-hidden="true"
+        >
+          {position}
+        </span>
+      )}
     </section>
   )
 }

@@ -1,119 +1,151 @@
-/* =========================================================
-   CARROSSEL — ESTRUTURA E DIMENSÕES
-   ========================================================= */
-
-.overview-carousel,
-.overview-carousel * {
-  box-sizing: border-box;
-}
+/* ============================================================
+   Carrossel de destaques
+   Os banners ficam empilhados na mesma área e a troca é por transparência,
+   então a altura é a do maior banner e a página não "pula" ao trocar.
+   ============================================================ */
 
 .overview-carousel {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
   width: 100%;
   min-width: 0;
-  max-width: 100%;
 }
 
 .overview-carousel-track {
-  position: relative;
-  width: 100%;
-  height: 260px;
+  display: grid;
+
   min-width: 0;
-  overflow: hidden;
-  border-radius: 13px;
-  background: #102f20;
 }
 
+/* ---------- Banner (slide) ---------- */
+
 .overview-carousel-slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+  grid-area: 1 / 1;
+
+  min-width: 0;
+
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
+  transform: scale(0.99);
+
   transition:
-    opacity 650ms ease,
-    visibility 650ms ease;
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0s linear 0.5s;
 }
 
 .overview-carousel-slide.is-active {
-  z-index: 1;
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
+  transform: none;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0s;
 }
 
-/* Indicadores */
+/* Todos os banners têm a mesma altura. */
+.overview-carousel-slide > .overview-banner {
+  height: 100%;
+}
+
+/* ---------- Controles ---------- */
 
 .overview-carousel-controls {
-  position: absolute;
-  z-index: 10;
-  right: 22px;
-  bottom: 16px;
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  gap: 14px;
+}
+
+.overview-carousel-toggle {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  border: 1px solid var(--public-border);
+  border-radius: 50%;
+
+  background: #fff;
+  color: var(--public-navy);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.overview-carousel-toggle:hover {
+  border-color: var(--public-green);
+  background: var(--public-green-light);
+}
+
+.overview-carousel-toggle:focus-visible,
+.overview-carousel-dot:focus-visible {
+  outline: 2px solid var(--public-green);
+  outline-offset: 3px;
+}
+
+.overview-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .overview-carousel-dot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  min-width: 8px;
+  position: relative;
+
+  width: 10px;
+  height: 10px;
   padding: 0;
+
   border: 0;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+
+  background: #cfd8e3;
+
   cursor: pointer;
+
   transition:
-    width 200ms ease,
-    background 200ms ease;
+    background-color 0.2s ease,
+    width 0.2s ease;
+}
+
+/* Área de toque maior que o ponto, para o celular. */
+.overview-carousel-dot::after {
+  content: '';
+
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.overview-carousel-dot:hover {
+  background: #9fb0c3;
 }
 
 .overview-carousel-dot.is-active {
-  width: 23px;
-  background: #e7d59c;
+  width: 28px;
+
+  background: var(--public-green);
 }
 
-/* Tablet */
-
-@media (max-width: 768px) {
-  .overview-carousel-track {
-    height: 230px;
-  }
-}
-
-/* Celular */
-
-@media (max-width: 480px) {
-  .overview-carousel-track {
-    height: 210px;
-    border-radius: 10px;
-  }
-
-  .overview-carousel-controls {
-    right: 14px;
-    bottom: 12px;
-  }
-}
-
-/* Celular pequeno */
-
-@media (max-width: 380px) {
-  .overview-carousel-track {
-    height: 195px;
-  }
-}
-
-/* Acessibilidade */
+/* ---------- Movimento reduzido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .overview-carousel *,
-  .overview-carousel *::before,
-  .overview-carousel *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .overview-carousel-slide,
+  .overview-carousel-slide.is-active {
+    transform: none;
+    transition: none;
+  }
+
+  .overview-carousel-dot {
+    transition: none;
   }
 }

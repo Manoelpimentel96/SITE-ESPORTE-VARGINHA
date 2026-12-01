@@ -1,0 +1,314 @@
+/* ============================================================
+   Classificação (resumo)
+   A tabela cabe na largura do painel, sem rolagem horizontal.
+   Colunas: # | Equipe | PTS | PJ | V | E | D | GP | GC | SG
+   ============================================================ */
+
+.overview-standings {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  /* Larguras fixas nas colunas numéricas; a equipe usa o que sobrar. */
+  table-layout: fixed;
+
+  font-size: 13px;
+}
+
+/* ---------- Larguras das colunas ---------- */
+
+.overview-standings thead th:nth-child(1) { width: 56px; }
+.overview-standings thead th:nth-child(3) { width: 68px; }
+.overview-standings thead th:nth-child(n + 4):nth-child(-n + 9) { width: 56px; }
+.overview-standings thead th:nth-child(10) { width: 68px; }
+
+/* ---------- Células ---------- */
+
+.overview-standings th,
+.overview-standings td {
+  padding: 11px 4px;
+
+  border-bottom: 1px solid var(--public-border);
+
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.overview-standings thead th {
+  background: #f6f8fa;
+
+  color: var(--public-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.overview-standings thead th:first-child {
+  border-top-left-radius: var(--radius-md, 10px);
+}
+
+.overview-standings thead th:last-child {
+  border-top-right-radius: var(--radius-md, 10px);
+}
+
+.overview-standings abbr {
+  text-decoration: none;
+}
+
+/* ---------- Linhas ---------- */
+
+.overview-standings tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.overview-standings tbody tr:hover {
+  background: rgb(16 33 58 / 3%);
+}
+
+.overview-standings tbody tr:last-child th,
+.overview-standings tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Líder: faixa verde suave e barra na lateral */
+.overview-standings__row--leader,
+.overview-standings__row--leader:hover {
+  background: linear-gradient(90deg, var(--public-green-light), transparent 75%);
+}
+
+.overview-standings__row--leader td:first-child {
+  box-shadow: inset 4px 0 0 var(--public-green);
+}
+/* 2º colocado: azul */
+.overview-standings__row--runner-up,
+.overview-standings__row--runner-up:hover {
+  background: linear-gradient(90deg, var(--public-green-light), transparent 75%);
+}
+
+.overview-standings__row--runner-up td:first-child {
+  box-shadow: inset 4px 0 0 var(--public-muted);
+}
+
+/* ---------- Posição ---------- */
+
+.overview-standings__badge {
+  display: inline-grid;
+  place-items: center;
+
+  min-width: 28px;
+  height: 28px;
+
+  border-radius: 8px;
+
+  background: var(--public-background);
+  color: var(--public-muted);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.overview-standings__badge--1 {
+  background: #fff4d1;
+  color: #7a5a0c;
+}
+
+.overview-standings__badge--2 {
+  background: #fff4d1;
+  color: #7a5a0c;
+}
+
+/* ---------- Equipe ---------- */
+
+.overview-standings thead .overview-standings__team-heading {
+  padding-left: 8px;
+
+  text-align: left;
+}
+
+.overview-standings tbody .overview-standings__team {
+  padding-left: 8px;
+
+  font-weight: 400;
+  text-align: left;
+}
+
+.overview-standings__team-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.overview-standings__crest {
+  flex: 0 0 auto;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1px solid var(--public-border);
+  border-radius: 50%;
+
+  background: #fff;
+  object-fit: contain;
+}
+
+.overview-standings__crest--empty {
+  display: grid;
+  place-items: center;
+
+  border-color: var(--public-navy);
+
+  background: var(--public-navy);
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.overview-standings__team-info strong {
+  min-width: 0;
+  overflow: hidden;
+
+  color: var(--public-navy);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Pontos e saldo ---------- */
+
+.overview-standings__points {
+  display: inline-grid;
+  place-items: center;
+
+  min-width: 36px;
+  padding: 5px 8px;
+
+  border-radius: 8px;
+
+  background: var(--public-navy);
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.overview-standings__balance {
+  font-weight: 800;
+}
+
+.overview-standings__balance--positive {
+  color: var(--color-success, #176b45);
+}
+
+.overview-standings__balance--negative {
+  color: var(--color-danger, #a5221a);
+}
+
+.overview-standings__balance--zero {
+  color: var(--public-muted);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 900px) {
+  .overview-standings thead th:nth-child(1) { width: 48px; }
+  .overview-standings thead th:nth-child(3) { width: 60px; }
+  .overview-standings thead th:nth-child(n + 4):nth-child(-n + 9) { width: 46px; }
+  .overview-standings thead th:nth-child(10) { width: 60px; }
+}
+
+/* ---------- Celular: gols pró e contra saem, o saldo continua ---------- */
+
+@media (max-width: 640px) {
+  .overview-standings__extra {
+    display: none;
+  }
+
+  .overview-standings {
+    font-size: 12px;
+  }
+
+  .overview-standings th,
+  .overview-standings td {
+    padding: 10px 2px;
+  }
+
+  .overview-standings thead th:nth-child(1) { width: 38px; }
+  .overview-standings thead th:nth-child(3) { width: 52px; }
+  .overview-standings thead th:nth-child(n + 4):nth-child(-n + 7) { width: 38px; }
+  .overview-standings thead th:nth-child(10) { width: 52px; }
+
+  .overview-standings__badge {
+    min-width: 24px;
+    height: 24px;
+
+    font-size: 11px;
+  }
+
+  .overview-standings__crest {
+    width: 26px;
+    height: 26px;
+  }
+
+  .overview-standings__team-info {
+    gap: 8px;
+  }
+
+  /* O nome pode ocupar duas linhas, em vez de ser cortado cedo. */
+  .overview-standings__team-info strong {
+    display: -webkit-box;
+
+    font-size: 13px;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .overview-standings__points {
+    min-width: 30px;
+    padding: 4px 6px;
+
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 460px) {
+  .overview-standings thead th:nth-child(1) { width: 32px; }
+  .overview-standings thead th:nth-child(3) { width: 44px; }
+  .overview-standings thead th:nth-child(n + 4):nth-child(-n + 7) { width: 30px; }
+  .overview-standings thead th:nth-child(10) { width: 44px; }
+
+  .overview-standings__badge {
+    min-width: 22px;
+    height: 22px;
+  }
+}
+
+/* Telas muito estreitas: sem escudo, para o nome ter espaço. */
+@media (max-width: 380px) {
+  .overview-standings__crest {
+    display: none;
+  }
+}
+
+/* 360 px ou menos: empates e derrotas saem; PTS, PJ, V e SG ficam. */
+@media (max-width: 360px) {
+  .overview-standings__minor {
+    display: none;
+  }
+
+  .overview-standings thead th:nth-child(n + 4):nth-child(-n + 7) { width: 34px; }
+}

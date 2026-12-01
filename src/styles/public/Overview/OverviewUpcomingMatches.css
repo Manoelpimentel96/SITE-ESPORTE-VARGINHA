@@ -1,0 +1,107 @@
+/* ============================================================
+   Próximas partidas
+   Selo de data à esquerda; confronto, horário e rodada à direita.
+   ============================================================ */
+
+.overview-upcoming {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.overview-upcoming__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 4px;
+
+  border-bottom: 1px solid var(--public-border);
+}
+
+.overview-upcoming__row:first-child {
+  padding-top: 4px;
+}
+
+.overview-upcoming__row:last-child {
+  padding-bottom: 4px;
+
+  border-bottom: 0;
+}
+
+/* ---------- Selo de data ---------- */
+
+.overview-upcoming__date {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 12px;
+
+  background: var(--public-green-light);
+  color: var(--public-green);
+  text-align: center;
+}
+
+.overview-upcoming__date strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.overview-upcoming__date span {
+  margin-top: 3px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Confronto ---------- */
+
+.overview-upcoming__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.overview-upcoming__body strong {
+  color: var(--public-navy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.overview-upcoming__body small {
+  color: var(--public-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .overview-upcoming__row {
+    gap: 12px;
+  }
+
+  .overview-upcoming__date {
+    width: 52px;
+    height: 52px;
+  }
+
+  .overview-upcoming__date strong {
+    font-size: 19px;
+  }
+}

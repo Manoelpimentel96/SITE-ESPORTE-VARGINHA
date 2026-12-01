@@ -1,0 +1,158 @@
+/* ============================================================
+   Resumo da temporada
+   Quatro cartões com ícone, número e legenda.
+   ============================================================ */
+
+.overview-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+  width: 100%;
+}
+
+.overview-summary__card {
+  /* Cor de cada indicador (sobrescrita abaixo) */
+  --tone: var(--public-green);
+  --tone-ink: var(--public-green);
+  --tone-bg: var(--public-green-light);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 20px 18px 18px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--public-border);
+  border-radius: var(--radius-lg, 14px);
+
+  background: var(--public-surface, #fff);
+
+  box-shadow: var(--shadow-card, 0 3px 12px rgb(16 28 50 / 4%));
+
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+/* Faixa de cor no topo */
+.overview-summary__card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0 0 auto;
+
+  height: 4px;
+
+  background: var(--tone);
+}
+
+.overview-summary__card:hover {
+  box-shadow: 0 8px 22px rgb(16 28 50 / 9%);
+  transform: translateY(-2px);
+}
+
+.overview-summary__card--matches {
+  --tone: #2f6fdb;
+  --tone-ink: #1f5fbf;
+  --tone-bg: #e8f0fc;
+}
+
+.overview-summary__card--finished {
+  --tone: #10213a;
+  --tone-ink: #10213a;
+  --tone-bg: #e9eef5;
+}
+
+.overview-summary__card--upcoming {
+  --tone: #f2b705;
+  --tone-ink: #8a5a08;
+  --tone-bg: #fff6d6;
+}
+
+.overview-summary__icon {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 12px;
+
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+
+.overview-summary__value {
+  color: var(--public-navy);
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+
+  overflow-wrap: anywhere;
+}
+
+.overview-summary__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.overview-summary__text span {
+  color: var(--public-navy);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.overview-summary__text small {
+  color: var(--public-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ---------- Tablet e celular ---------- */
+
+@media (max-width: 900px) {
+  .overview-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-summary {
+    gap: 10px;
+  }
+
+  .overview-summary__card {
+    gap: 10px;
+    padding: 16px 14px 14px;
+  }
+
+  .overview-summary__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .overview-summary__value {
+    font-size: 30px;
+  }
+
+  .overview-summary__text span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-summary__card,
+  .overview-summary__card:hover {
+    transform: none;
+    transition: none;
+  }
+}

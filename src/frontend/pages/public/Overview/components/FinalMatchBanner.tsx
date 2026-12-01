@@ -1,65 +1,87 @@
+/**
+ * Banner da final do campeonato.
+ *
+ * Responsabilidades:
+ * - Mostrar os finalistas, a data, o horário e o local da final.
+ * - Mostrar o botão para acompanhar a classificação.
+ *
+ * Os textos e os dados da final ficam em overview.content.ts.
+ * "position" (ex.: 02 / 02) é informado pelo carrossel.
+ */
+
 import { Link } from 'react-router-dom'
 
-import "../../../../../styles/public/Overview/FinalMatchBanner.css";
+import { finalMatchContent as content } from './overview.content'
 
-export default function FinalMatchBanner() {
+import '../../../../../styles/public/Overview/OverviewBanners.css'
+
+interface FinalMatchBannerProps {
+  position?: string
+}
+
+export default function FinalMatchBanner({
+  position,
+}: FinalMatchBannerProps) {
+  const [firstFinalist, secondFinalist] = content.finalists
+
   return (
     <section className="overview-banner overview-banner-final">
       <div className="overview-banner-content">
         <span className="overview-banner-eyebrow">
-          A GRANDE DECISÃO
+          {content.eyebrow}
         </span>
 
-        <h2>Final do Campeonato</h2>
+        <h2>{content.title}</h2>
 
         <div className="overview-final-teams">
           <div className="overview-final-team">
-            <span>FINALISTA</span>
-            <strong>?</strong>
+            <span>{firstFinalist.label}</span>
+            <strong>{firstFinalist.name}</strong>
           </div>
 
           <span className="overview-final-versus">VS</span>
 
           <div className="overview-final-team">
-            <span>FINALISTA</span>
-            <strong>?</strong>
+            <span>{secondFinalist.label}</span>
+            <strong>{secondFinalist.name}</strong>
           </div>
         </div>
 
         <div className="overview-final-details">
-          <div className="overview-final-detail">
-            <span className="overview-final-detail-label">
-              DATA
-            </span>
-            <strong>23 de dezembro</strong>
-          </div>
+          {content.details.map((detail) => (
+            <div
+              key={detail.label}
+              className={`overview-final-detail${
+                detail.wide
+                  ? ' overview-final-detail-location'
+                  : ''
+              }`}
+            >
+              <span className="overview-final-detail-label">
+                {detail.label}
+              </span>
 
-          <div className="overview-final-detail">
-            <span className="overview-final-detail-label">
-              HORÁRIO
-            </span>
-            <strong>16h</strong>
-          </div>
-
-          <div className="overview-final-detail overview-final-detail-location">
-            <span className="overview-final-detail-label">
-              LOCAL
-            </span>
-            <strong>Campo Piquiá — Vila de Varginha</strong>
-          </div>
+              <strong>{detail.value}</strong>
+            </div>
+          ))}
         </div>
 
         <Link
-          to="/portal/classificacao"
+          to={content.linkTo}
           className="overview-banner-link overview-final-link"
         >
-          Acompanhar classificação
+          {content.linkLabel}
         </Link>
       </div>
 
-      <span className="overview-banner-index" aria-hidden="true">
-        02 / 02
-      </span>
+      {position && (
+        <span
+          className="overview-banner-index"
+          aria-hidden="true"
+        >
+          {position}
+        </span>
+      )}
     </section>
   )
 }

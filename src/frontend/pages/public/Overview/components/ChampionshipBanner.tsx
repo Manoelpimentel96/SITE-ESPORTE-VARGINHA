@@ -1,28 +1,42 @@
+/**
+ * Banner de apresentação do campeonato.
+ *
+ * Responsabilidades:
+ * - Mostrar o nome, a descrição e o botão para acompanhar o campeonato.
+ *
+ * Os textos ficam em overview.content.ts.
+ * "position" (ex.: 01 / 02) é informado pelo carrossel.
+ */
+
 import { Link } from 'react-router-dom'
 
-import "../../../../../styles/public/Overview/ChampionshipBanner.css";
+import { championshipBannerContent as content } from './overview.content'
 
-export default function ChampionshipBanner() {
+import '../../../../../styles/public/Overview/OverviewBanners.css'
+
+interface ChampionshipBannerProps {
+  position?: string
+}
+
+export default function ChampionshipBanner({
+  position,
+}: ChampionshipBannerProps) {
   return (
     <section className="overview-banner overview-banner-championship">
       <div className="overview-banner-content">
         <span className="overview-banner-eyebrow">
-          ESPORTE · COMUNIDADE · TRADIÇÃO
+          {content.eyebrow}
         </span>
 
-        <h1>Campeonato Vila de Varginha</h1>
+        <h1>{content.title}</h1>
 
-        <p>
-          Uma competição que reúne equipes, atletas e torcedores,
-          fortalecendo a paixão pelo futebol e a tradição esportiva
-          da nossa comunidade.
-        </p>
+        <p>{content.description}</p>
 
         <Link
-          to="/portal/partidas"
+          to={content.linkTo}
           className="overview-banner-link"
         >
-          Acompanhar campeonato
+          {content.linkLabel}
         </Link>
       </div>
 
@@ -33,9 +47,14 @@ export default function ChampionshipBanner() {
         <span>V</span>
       </div>
 
-      <span className="overview-banner-index" aria-hidden="true">
-        01 / 02
-      </span>
+      {position && (
+        <span
+          className="overview-banner-index"
+          aria-hidden="true"
+        >
+          {position}
+        </span>
+      )}
     </section>
   )
 }
