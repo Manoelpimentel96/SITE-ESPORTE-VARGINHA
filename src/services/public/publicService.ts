@@ -16,7 +16,8 @@ export const publicService = {
     domainCall<PublicTeamDetails>('public', 'getTeamDetails', seasonId, teamId),
   listMatches: (seasonId: string, filters?: unknown) =>
      domainCall<PublicMatch[]>('public', 'listMatches', seasonId, filters),
-  getStandings: (seasonId: string, phaseId?: string, groupId?: string) => domainCall<PublicStanding[]>('public', 'getStandings', seasonId, phaseId, groupId),
+  getStandings: (seasonId: string, phaseId?: string, groupId?: string) =>
+     domainCall<PublicStanding[]>('public', 'getStandings', seasonId, phaseId, groupId),
   listPlayers: (seasonId: string, search?: string) =>
      domainCall<PublicPlayer[]>('public', 'listPlayers', seasonId, search),
   getStatistics: (seasonId: string) => 

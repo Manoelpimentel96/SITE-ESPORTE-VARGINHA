@@ -13,7 +13,7 @@
   height: 100%;
 
   /*Cor Plano de fundo*/
-  background-color: #89a09a;
+  background-color: var(--surface-page);
 
   pointer-events: none;
   overflow: hidden;
@@ -30,6 +30,6 @@
 @media (max-width: 768px) {
   .public-background {
     /*Cor Plano de fundo*/
-    background-color: #89a09a;
+    background-color: var(--surface-page);
   }
 }

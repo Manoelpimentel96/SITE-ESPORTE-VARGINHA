@@ -25,7 +25,7 @@ export const finalMatchContent = {
   ],
 
   details: [
-    { label: 'DATA', value: '23 de dezembro', wide: false },
+    { label: 'DATA', value: '19 de dezembro', wide: false },
     { label: 'HORÁRIO', value: '16h', wide: false },
     { label: 'LOCAL', value: 'Campo Piquiá — Vila de Varginha', wide: true },
   ],

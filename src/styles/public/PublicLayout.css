@@ -24,15 +24,15 @@
    ============================================================ */
 
 :root {
-  --public-navy: #10213a;
-  --public-navy-soft: #1a3150;
-  --public-green: #14734d;
-  --public-green-light: #e9f5ef;
-  --public-text: #1c2938;
-  --public-muted: #6d7886;
-  --public-border: #e3e8ed;
+  --public-navy: var(--brand-graphite);
+  --public-navy-soft: #343539;
+  --public-green: var(--brand-graphite);
+  --public-green-light: #E7E7E2;
+  --public-text: var(--text-primary);
+  --public-muted: var(--text-muted);
+  --public-border: var(--border-subtle);
   --public-surface: var(--color-surface);
-  --public-background: #f5f7f8;
+  --public-background: var(--surface-page);
 }
 
 .public-site {
@@ -1007,4 +1007,30 @@
 .public-footer {
   position: relative;
   z-index: 1;
+}
+
+
+/* Identidade institucional — primeira aplicação na área pública */
+.public-header {
+  color: var(--text-inverse);
+  background: var(--brand-graphite);
+  border-bottom-color: var(--brand-graphite);
+}
+.public-topline { border-bottom-color: rgb(242 242 240 / 18%); }
+.public-topline a, .public-brand, .public-nav a { color: var(--text-inverse); }
+.public-brand { color: var(--text-inverse); }
+.public-brand-mark { background: var(--brand-fluorescent); color: var(--brand-graphite); }
+.public-brand small, .public-topline { color: rgb(242 242 240 / 72%); }
+.public-context label { color: rgb(242 242 240 / 78%); }
+.public-context select { border-color: rgb(242 242 240 / 28%); background: #303135; color: var(--text-inverse); }
+.public-nav a { color: rgb(242 242 240 / 82%); }
+.public-nav a:hover { color: var(--brand-fluorescent); }
+.public-nav a.active { color: var(--brand-graphite); border-bottom-color: var(--brand-fluorescent); background: var(--brand-fluorescent); }
+.public-menu-toggle { background: var(--brand-fluorescent); color: var(--brand-graphite); }
+.public-page-heading > span, .public-eyebrow { color: var(--brand-graphite); }
+.public-hero { background: linear-gradient(110deg, rgb(34 35 38 / 98%), rgb(52 53 57 / 94%)); }
+.public-hero > span { color: var(--brand-fluorescent); }
+@media (max-width: 768px) {
+  .public-nav { background: var(--brand-graphite); }
+  .public-nav a.active { color: var(--brand-graphite); background: var(--brand-fluorescent); }
 }

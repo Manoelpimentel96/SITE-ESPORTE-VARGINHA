@@ -1,0 +1,489 @@
+/* ============================================================
+   SITE ESPORTE VARGINHA — IDENTIDADE VISUAL DA ÁREA PÚBLICA
+   Regra cromática 60/30/10:
+   60% Grafite Carbono (#222326) | base e grandes superfícies
+   30% Branco Sal (#F2F2F0)       | conteúdo, cartões e leitura
+   10% Amarelo Fluorescente       | ação, seleção e destaque
+
+   Este arquivo é exclusivamente visual. Não altera componentes,
+   dados, rotas, serviços, autenticação ou regras de negócio.
+   ============================================================ */
+
+.public-site {
+  --public-graphite: #222326;
+  --public-graphite-soft: #303135;
+  --public-salt: #F2F2F0;
+  --public-white: #FFFFFF;
+  --public-yellow: #FFFF00;
+  --public-text-dark: #222326;
+  --public-text-light: #F2F2F0;
+  --public-text-muted-dark: #66676B;
+  --public-text-muted-light: rgb(242 242 240 / 72%);
+  --public-border-light: #D7D7D2;
+  --public-border-dark: rgb(242 242 240 / 18%);
+
+  --public-navy: var(--public-graphite);
+  --public-navy-soft: var(--public-graphite-soft);
+  --public-green: var(--public-yellow);
+  --public-green-light: rgb(255 255 0 / 15%);
+  --public-text: var(--public-text-light);
+  --public-muted: var(--public-text-muted-light);
+  --public-border: var(--public-border-light);
+  --public-surface: var(--public-salt);
+  --public-background: var(--public-graphite);
+
+  --public-button-bg: var(--public-yellow);
+  --public-button-text: var(--public-graphite);
+  --public-button-border: var(--public-yellow);
+
+  background: var(--public-graphite);
+  color: var(--public-salt);
+  font-family: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+
+.public-site,
+.public-site * {
+  box-sizing: border-box;
+}
+
+/* 60% — base grafite: cabeçalho, navegação, conteúdo e rodapé */
+.public-site .public-header,
+.public-site .public-main,
+.public-site .public-footer,
+.public-site .public-nav {
+  background-color: var(--public-graphite);
+  color: var(--public-salt);
+}
+
+.public-site .public-header {
+  border-bottom: 1px solid var(--public-border-dark);
+}
+
+.public-site .public-topline {
+  border-bottom-color: var(--public-border-dark);
+  color: var(--public-text-muted-light);
+}
+
+.public-site .public-topline a,
+.public-site .public-brand,
+.public-site .public-nav a {
+  color: var(--public-salt);
+}
+
+.public-site .public-brand strong {
+  color: var(--public-salt);
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.public-site .public-brand small,
+.public-site .public-context label {
+  color: var(--public-text-muted-light);
+}
+
+.public-site .public-brand-mark {
+  color: var(--public-graphite);
+  background: var(--public-yellow);
+  border: 1px solid var(--public-yellow);
+}
+
+.public-site .public-context select {
+  color: var(--public-salt);
+  background: var(--public-graphite-soft);
+  border: 1px solid rgb(242 242 240 / 30%);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.public-site .public-nav {
+  gap: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(242 242 240 / 35%) transparent;
+}
+
+.public-site .public-nav a {
+  border: 1px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+.public-site .public-nav a:hover,
+.public-site .public-nav a:focus-visible {
+  color: var(--public-yellow);
+  background: rgb(255 255 0 / 8%);
+}
+
+.public-site .public-nav a.active,
+.public-site .public-nav a[aria-current="page"] {
+  color: var(--public-graphite);
+  background: var(--public-yellow);
+  border-color: var(--public-yellow);
+  border-bottom-color: var(--public-yellow);
+  font-weight: 800;
+}
+
+.public-site .public-menu-toggle {
+  color: var(--public-graphite);
+  background: var(--public-yellow);
+  border: 1px solid var(--public-yellow);
+}
+
+/* Títulos e textos sobre a base escura */
+.public-site .public-page-heading h1,
+.public-site .public-page-heading h2,
+.public-site .public-page-heading p,
+.public-site .public-page-heading,
+.public-site .overview-page,
+.public-site .standings-page,
+.public-site .statistics-page,
+.public-site .matches-page,
+.public-site .teams-page,
+.public-site .players-page,
+.public-site .previous-editions-page {
+  color: var(--public-salt);
+}
+
+.public-site .public-page-heading > span,
+.public-site .public-eyebrow {
+  color: var(--public-yellow);
+}
+
+.public-site .public-page-heading p {
+  color: var(--public-text-muted-light);
+}
+
+.public-site .public-hero {
+  color: var(--public-salt);
+  background: linear-gradient(115deg, #222326 0%, #303135 72%, #3A3B3F 100%);
+  border: 1px solid rgb(242 242 240 / 14%);
+}
+
+.public-site .public-hero > span {
+  color: var(--public-yellow);
+}
+
+/* 30% — Branco Sal: cartões, painéis, tabelas e conteúdo de leitura */
+.public-site .public-panel,
+.public-site .public-stat-card,
+.public-site .public-team-card,
+.public-site .public-player-card,
+.public-site .public-edition-card,
+.public-site .overview-panel,
+.public-site .standings-panel,
+.public-site .statistics-panel,
+.public-site .matches-panel,
+.public-site .statistics-teams__table-wrap,
+.public-site .statistics-teams__highlights,
+.public-site .public-search,
+.public-site .public-table-wrap {
+  color: var(--public-text-dark);
+  background: var(--public-salt);
+  border: 1px solid var(--public-border-light);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.public-site .public-panel h2,
+.public-site .public-stat-card strong,
+.public-site .public-team-card h2,
+.public-site .public-player-card strong,
+.public-site .public-edition-card h2,
+.public-site .overview-panel-heading h2,
+.public-site .standings-section-heading h2,
+.public-site .statistics-section-heading h2,
+.public-site .statistics-teams__highlight-title,
+.public-site .statistics-teams__highlight-team {
+  color: var(--public-graphite);
+}
+
+.public-site .public-panel p,
+.public-site .public-panel small,
+.public-site .public-team-card p,
+.public-site .public-player-card small,
+.public-site .public-edition-card p,
+.public-site .overview-panel-heading p,
+.public-site .standings-section-heading p,
+.public-site .statistics-section-heading p {
+  color: var(--public-text-muted-dark);
+}
+
+.public-site .public-stat-card span,
+.public-site .overview-panel-heading__icon,
+.public-site .standings-section-heading__icon,
+.public-site .statistics-section-heading__icon {
+  color: var(--public-graphite);
+  background: rgb(34 35 38 / 8%);
+}
+
+.public-site .public-stat-card small {
+  color: var(--public-text-muted-dark);
+}
+
+.public-site .public-team-card:hover,
+.public-site .public-player-card:hover,
+.public-site .public-edition-card:hover {
+  border-color: var(--public-yellow);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+  transform: translateY(-2px);
+}
+
+/* Botões: uma única linguagem visual para toda a área pública */
+.public-site .public-button,
+.public-site button:not(.statistics-navigation__button),
+.public-site .public-primary-link,
+.public-site .overview-banner-link,
+.public-site .standings-table__action,
+.public-site a.public-button {
+  color: var(--public-button-text);
+  background: var(--public-button-bg);
+  border: 1px solid var(--public-button-border);
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+.public-site .public-button:hover,
+.public-site button:not(.statistics-navigation__button):hover,
+.public-site .public-primary-link:hover,
+.public-site .overview-banner-link:hover,
+.public-site .standings-table__action:hover,
+.public-site a.public-button:hover {
+  color: var(--public-yellow);
+  background: var(--public-graphite);
+  border-color: var(--public-yellow);
+  box-shadow: 0 0 0 3px rgb(255 255 0 / 18%);
+}
+
+.public-site .public-button:focus-visible,
+.public-site button:focus-visible,
+.public-site a.public-primary-link:focus-visible,
+.public-site .overview-banner-link:focus-visible {
+  outline: 2px solid var(--public-yellow);
+  outline-offset: 3px;
+}
+
+.public-site .public-button:disabled,
+.public-site button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Links de conteúdo e ícones: grafite sobre superfícies claras */
+.public-site .public-panel a,
+.public-site .overview-panel a,
+.public-site .standings-panel a,
+.public-site .statistics-panel a,
+.public-site .public-footer a {
+  color: inherit;
+}
+
+.public-site svg,
+.public-site .public-icon {
+  flex-shrink: 0;
+}
+
+.public-site .public-panel svg,
+.public-site .overview-panel svg,
+.public-site .standings-panel svg,
+.public-site .statistics-panel svg,
+.public-site .public-team-card svg,
+.public-site .public-player-card svg {
+  color: currentColor;
+}
+
+/* Tabelas: cabeçalho grafite, corpo Branco Sal, seleção amarela */
+.public-site .public-table,
+.public-site .standings-table,
+.public-site .statistics-teams__table {
+  color: var(--public-graphite);
+  background: var(--public-salt);
+}
+
+.public-site .public-table th,
+.public-site .standings-table thead th,
+.public-site .statistics-teams__table thead th {
+  color: var(--public-salt);
+  background: var(--public-graphite);
+  border-color: rgb(242 242 240 / 18%);
+}
+
+.public-site .public-table td,
+.public-site .standings-table td,
+.public-site .statistics-teams__table td {
+  color: var(--public-graphite);
+  border-color: var(--public-border-light);
+}
+
+.public-site .public-table tbody tr:nth-child(even),
+.public-site .standings-table tbody tr:nth-child(even),
+.public-site .statistics-teams__table tbody tr:nth-child(even) {
+  background: #E8E8E4;
+}
+
+.public-site .public-table tbody tr:hover,
+.public-site .standings-table tbody tr:hover,
+.public-site .statistics-teams__table tbody tr:hover {
+  background: rgb(255 255 0 / 20%);
+}
+
+.public-site .standings-table__points,
+.public-site .standings-table__position,
+.public-site .statistics-teams__position {
+  color: var(--public-graphite);
+  font-weight: 800;
+}
+
+.public-site .standings-table__team a,
+.public-site .statistics-teams__table a {
+  color: var(--public-graphite);
+  font-weight: 700;
+}
+
+/* Componentes específicos de estatísticas */
+.public-site .statistics-tone--neutral,
+.public-site .statistics-tone--goal,
+.public-site .statistics-tone--yellow {
+  --tone: var(--public-yellow);
+  --tone-ink: var(--public-graphite);
+  --tone-bg: rgb(255 255 0 / 18%);
+  --tone-on: var(--public-graphite);
+}
+
+.public-site .statistics-navigation__button {
+  color: var(--public-salt);
+  background: var(--public-graphite-soft);
+  border: 1px solid var(--public-border-dark);
+}
+
+.public-site .statistics-navigation__button[aria-current="page"],
+.public-site .statistics-navigation__button.active,
+.public-site .statistics-navigation__button[aria-selected="true"] {
+  color: var(--public-graphite);
+  background: var(--public-yellow);
+  border-color: var(--public-yellow);
+}
+
+.public-site .statistics-teams__highlight-value,
+.public-site .statistics-overview__value,
+.public-site .statistics-players__value {
+  color: var(--public-graphite);
+}
+
+/* Resultados, estados e formulários */
+.public-site .public-result-row,
+.public-site .public-upcoming-row,
+.public-site .public-staff-list > div,
+.public-site .public-scorer-list > div,
+.public-site .public-fixture-card {
+  color: var(--public-graphite);
+  background: var(--public-salt);
+  border-color: var(--public-border-light);
+}
+
+.public-site .public-result-row strong,
+.public-site .public-upcoming-row strong,
+.public-site .public-fixture strong,
+.public-site .public-scorer-list b {
+  color: var(--public-graphite);
+}
+
+.public-site .public-result-row span,
+.public-site .public-upcoming-row small,
+.public-site .public-fixture-card > small,
+.public-site .public-scorer-list small {
+  color: var(--public-text-muted-dark);
+}
+
+.public-site input,
+.public-site select,
+.public-site textarea {
+  color: var(--public-graphite);
+  background: var(--public-salt);
+  border: 1px solid var(--public-border-light);
+  border-radius: 8px;
+}
+
+.public-site input:focus,
+.public-site select:focus,
+.public-site textarea:focus {
+  border-color: var(--public-yellow);
+  outline: 2px solid rgb(255 255 0 / 35%);
+  outline-offset: 1px;
+}
+
+.public-site .public-state,
+.public-site .public-empty,
+.public-site .public-loading,
+.public-site .statistics-state {
+  color: var(--public-salt);
+}
+
+.public-site .public-error,
+.public-site .statistics-state--error {
+  color: #FFD7D4;
+}
+
+.public-site .public-footer {
+  border-top: 1px solid var(--public-border-dark);
+}
+
+.public-site .public-footer-author,
+.public-site .public-footer-credit {
+  color: var(--public-salt);
+}
+
+/* Ajustes de leitura e responsividade sem mexer na estrutura funcional */
+.public-site img {
+  max-width: 100%;
+}
+
+.public-site :where(h1, h2, h3, h4, p, span, a, td, th, small, strong) {
+  overflow-wrap: anywhere;
+}
+
+.public-site .public-nav a,
+.public-site button,
+.public-site .public-button,
+.public-site .public-primary-link {
+  min-height: 40px;
+}
+
+@media (max-width: 768px) {
+  .public-site .public-topline,
+  .public-site .public-brand-row,
+  .public-site .public-nav,
+  .public-site .public-main,
+  .public-site .public-footer {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .public-site .public-nav {
+    background: var(--public-graphite);
+  }
+
+  .public-site .public-nav a {
+    padding: 12px 13px;
+  }
+
+  .public-site .public-page-heading h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .public-site .overview-panel,
+  .public-site .standings-panel,
+  .public-site .statistics-panel,
+  .public-site .public-panel {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-site *,
+  .public-site *::before,
+  .public-site *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

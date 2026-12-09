@@ -266,3 +266,66 @@
     padding: 20px 16px;
   }
 }
+
+
+.public-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 30px;
+}
+
+.public-footer > strong {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.public-footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.public-footer-author {
+  font-weight: 700;
+}
+
+/* Tablets e celulares */
+@media (max-width: 768px) {
+  .public-footer {
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 16px;
+  }
+
+  .public-footer > strong {
+    font-size: 11px;
+  }
+
+  .public-footer-credit {
+    font-size: 10px;
+  }
+}
+
+/* Celulares estreitos */
+@media (max-width: 380px) {
+  .public-footer {
+    gap: 6px;
+    padding: 16px 10px;
+  }
+
+  .public-footer > strong {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .public-footer-credit {
+    font-size: 9px;
+  }
+}
