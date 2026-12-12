@@ -20,7 +20,7 @@ export const finalMatchContent = {
 
   // Os finalistas ainda não foram definidos.
   finalists: [
-    { label: 'FINALISTA', name: '?' },
+    { label: 'FINALISTA', name: 'Remoso FC' },
     { label: 'FINALISTA', name: '?' },
   ],
 
